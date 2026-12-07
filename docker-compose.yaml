@@ -62,6 +62,12 @@ services:
       - 7233:7233
       - 8080:8233
 
+  jaeger:
+    image: jaegertracing/jaeger:2.6.0
+    ports:
+      - '127.0.0.1:16686:16686' # Trace viewer
+      - '127.0.0.1:4318:4318'   # OTLP HTTP receiver
+
 volumes:
   nomad_mongo:
   nomad_mongo_config:
